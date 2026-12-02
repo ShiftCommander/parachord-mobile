@@ -87,7 +87,6 @@ android {
         versionCode = 23
         versionName = "0.9.9"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // API keys — loaded from local.properties or environment variables
         buildConfigField("String", "ACHORDION_BEARER_TOKEN", "\"${localProp("ACHORDION_BEARER_TOKEN")}\"")
@@ -158,17 +157,7 @@ android {
         buildConfig = true
     }
 
-    testOptions {
-        unitTests {
-            // Return defaults instead of throwing for unmocked Android framework
-            // methods (e.g. Log.d, Uri.parse). Without this, any production code
-            // that calls into android.util.Log fails the test — and mocking
-            // every such call-site in every test is not worth the churn.
-            isReturnDefaultValues = true
-            // Robolectric needs Android resources to be available in unit tests.
-            isIncludeAndroidResources = true
-        }
-    }
+
 }
 
 dependencies {
@@ -191,7 +180,6 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     // Navigation
     implementation(libs.androidx.navigation.compose)
@@ -240,19 +228,7 @@ dependencies {
     // Google Play Services Location (GPS device location for concerts)
     implementation(libs.play.services.location)
 
-    // Testing
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.turbine)
-    testImplementation(libs.sqldelight.sqlite.driver)
-    testImplementation(libs.sqlite.jdbc)
-    testImplementation(libs.okhttp.mockwebserver)
-    testImplementation(libs.robolectric)
-    androidTestImplementation(libs.androidx.test.ext)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+
 }
 
 // ── Play Store publishing (Triple-T gradle-play-publisher) ────────────

@@ -92,7 +92,7 @@ fun nwayBaselineTrackKeys(tracks: List<PlaylistTrack>): List<TrackKeys> =
  * norm still unify — rare + low-harm (a duplicate, never a false-remove).
  *
  * Pure + deterministic — part of the cross-engine fixture contract
- * (`docs/nway-key-unify-fixtures.json`).
+ * (provider track identity contracts).
  */
 fun unifyTrackKeys(lists: List<List<TrackKeys>>): List<List<String>> {
     val nodes = ArrayList<TrackKeys>()

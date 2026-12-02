@@ -5,7 +5,7 @@ Generate / inspect / rotate the Apple Music **developer token** (ES256 JWT).
 Why this exists
 ---------------
 The token is signed with the team's `.p8` AuthKey and Apple caps it at 180
-days. It used to be hand-pasted into three unconnected places, with nothing
+days. It used to be hand-pasted into the local build and CI, with nothing
 watching its `exp`. In Sept 2026 it lapsed and Apple Music died across the
 app — presenting to users as a bogus "Sign in to Apple Music" prompt that
 looped forever, because no amount of signing in can fix an expired app key.
@@ -44,7 +44,6 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCAL_PROPS = os.path.join(ROOT, "local.properties")
-XCCONFIG = os.path.join(ROOT, "iosApp", "Parachord", "Secrets.xcconfig")
 
 # Apple's hard ceiling. Anything longer is rejected at token creation.
 MAX_DAYS = 180
@@ -53,7 +52,7 @@ RENEW_WITHIN_DAYS = 30
 
 KEY = "APPLE_MUSIC_DEVELOPER_TOKEN"
 # (path, "how a line is written in this file")
-TARGETS = [(LOCAL_PROPS, f"{KEY}=%s"), (XCCONFIG, f"{KEY} = %s")]
+TARGETS = [(LOCAL_PROPS, f"{KEY}=%s")]
 
 
 # ── properties ──────────────────────────────────────────────────────
@@ -200,7 +199,7 @@ def cmd_check() -> int:
             worst = 1
     print(
         "\nreminder: the CI secret APPLE_MUSIC_DEVELOPER_TOKEN "
-        "(.github/workflows/build.yml) is a THIRD copy this script cannot see "
+        "(.github/workflows/build.yml) is a separate copy this script cannot see "
         "— rotate it too."
     )
     return worst
