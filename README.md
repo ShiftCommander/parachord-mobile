@@ -263,7 +263,7 @@ For the full list of "lessons learned the hard way," see [CLAUDE.md](CLAUDE.md).
 
 ## KMP shared module
 
-The `:shared` module holds platform-agnostic code destined for a future iOS port: models, business logic (resolver scoring, metadata service, queue manager), Ktor API clients, SQLDelight schema, plugin runtime interface. iOS-specific playback, UI, and platform glue will live in a future `iosApp/` target.
+The `:shared` module contains Android business logic: models, resolver scoring, queue management, Ktor API clients, SQLDelight repositories and the plugin runtime interface. It retains the existing Kotlin Multiplatform structure with an Android target.
 
 Android-side files that moved to shared become typealiases in their original packages so imports keep working across the app — see `data/db/entity/`, `resolver/`, `data/metadata/`, etc.
 

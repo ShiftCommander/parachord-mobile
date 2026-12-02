@@ -7,7 +7,7 @@ cases in the sync engine.
 
 For implementation details (the `SyncProvider` interface, the four-piece
 propagation rules, Apple Music endpoint degradation, etc.) see the
-**Multi-Provider Sync** section in [`CLAUDE.md`](../CLAUDE.md).
+root development guide in [`CLAUDE.md`](../CLAUDE.md).
 
 ## Mental model
 
