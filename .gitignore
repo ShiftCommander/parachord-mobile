@@ -28,3 +28,5 @@ play-service-account.json
 
 # Shared module build outputs and coverage.
 /shared/build/
+
+__pycache__/

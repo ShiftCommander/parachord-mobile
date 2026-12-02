@@ -1,4 +1,7 @@
+import org.gradle.testing.jacoco.tasks.JacocoReport
+
 plugins {
+    jacoco
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.serialization)
@@ -36,6 +39,9 @@ kotlin {
             // KMP crypto — MD5 for Last.fm api_sig (Phase 9E.1.0)
             implementation(libs.kotlincrypto.hash.md5)
         }
+        androidUnitTest.dependencies {
+            implementation(kotlin("test-junit"))
+        }
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)
             api(libs.sqldelight.android.driver)
@@ -63,5 +69,26 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+jacoco {
+    toolVersion = "0.8.12"
+}
+
+tasks.register<JacocoReport>("testCoverage") {
+    dependsOn("testDebugUnitTest")
+    executionData(fileTree(layout.buildDirectory) { include("jacoco/*.exec") })
+    sourceDirectories.setFrom(files("src/commonMain/kotlin", "src/androidMain/kotlin"))
+    classDirectories.setFrom(fileTree(layout.buildDirectory.dir("tmp/kotlin-classes/debug")) {
+        exclude("**/db/ParachordDb*", "**/db/ParachordDbImpl*", "**/db/*Queries*", "**/BuildConfig.*")
+    })
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+    doLast {
+        check(executionData.files.any { it.exists() }) { "Test execution data is missing" }
+        check(classDirectories.files.isNotEmpty()) { "Compiled shared classes are missing" }
     }
 }

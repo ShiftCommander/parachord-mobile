@@ -1,10 +1,11 @@
-name: Personal Design CI (Android debug)
+name: Android checks
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, design/shadcn-foundation]
   push:
-    branches: [design/shadcn-foundation]
+    branches: [main, design/shadcn-foundation, chore/parachord-cleanup]
+    paths-ignore: ['**/*.md']
   workflow_dispatch:
 
 permissions:
@@ -27,11 +28,22 @@ jobs:
       - name: Install Android API 36
         run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v4
-      - name: Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+      - name: Shared behavior tests, coverage, lint and debug APK
+        run: ./gradlew :shared:testDebugUnitTest :shared:testCoverage :app:lintDebug :app:assembleDebug --no-daemon
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: parachord-personal-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - name: Targeted behavior mutations
+        run: python3 scripts/check-test-mutations.py
+      - name: Upload test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-check-reports
+          path: |
+            shared/build/reports/tests/
+            shared/build/reports/jacoco/
+            app/build/reports/lint-results-debug.*

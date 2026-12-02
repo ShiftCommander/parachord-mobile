@@ -210,7 +210,7 @@ The app mirrors the [desktop Parachord app's](https://github.com/Parachord/parac
 | Playback | Media3 / ExoPlayer, Spotify Web API (Connect), MusicKit JS (WebView) |
 | Database | SQLDelight (replaced Room, April 2026) |
 | DI | Koin (replaced Hilt, April 2026) |
-| Networking | OkHttp + Retrofit (app), Ktor (shared module) |
+| Networking | Ktor (shared clients), OkHttp (Android transport and bridges) |
 | Images | Coil |
 | Preferences | DataStore (non-sensitive), EncryptedSharedPreferences via `SecureTokenStore` (OAuth tokens, API keys — AES-256-GCM backed by Android Keystore) |
 | Plugins | WebView-hosted JS via `JsBridge` → `resolver-loader.js` (shared with desktop) |
