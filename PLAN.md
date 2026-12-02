@@ -122,3 +122,5 @@ Mettre à jour les cases au fur et à mesure. Supprimer `inventaire-markdown-par
 
 - Premier résultat CI Android : `:shared:testDebugUnitTest` et `:app:assembleDebug` réussis. Lint relève 95 erreurs et 206 avertissements dans le code existant (dont MissingIntentFilterForMediaSearch dans le manifeste inchangé). Le lint devient un rapport informatif explicitement séparé ; sa correction produit reste hors périmètre.
 - Défaut de câblage de la nouvelle mesure JaCoCo corrigé : attachement explicite de l’agent aux tâches Test KMP et contrôle obligatoire de présence du rapport. Une nouvelle exécution CI doit confirmer ce correctif et le script de mutations Gradle.
+
+- Deuxième CI : les 22 tests partagés passent ; le contrôle ajouté révèle encore un rapport JaCoCo absent. L’activation de couverture est corrigée via `android.buildTypes.debug.enableUnitTestCoverage`, le réglage natif AGP, avec lecture de son répertoire d’exécution. Le premier attachement générique était insuffisant face à la configuration du plugin Android.
