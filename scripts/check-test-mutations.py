@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify three critical assertions against deliberate production regressions.
+"""Verify critical assertions against deliberate production regressions.
 
 Run from any directory. Each mutation must fail a JUnit assertion; compile or
 toolchain failures do not count. Sources are restored in finally blocks.
@@ -14,6 +14,7 @@ MUTATIONS = [
     ("playback/QueueManager.kt", "upNext.removeAt(0)", "upNext.removeAt(upNext.lastIndex)", "QueueBehaviorTest"),
     ("resolver/ResolverModels.kt", "if (titleMatch && artistMatch)", "if (titleMatch || artistMatch)", "ResolverBehaviorTest"),
     ("sync/PlaylistMerge.kt", "removeAll(removed)", "removeAll(emptySet<String>())", "SyncBehaviorTest"),
+    ("api/LastFmClient.kt", "apply(build)", "Unit", "ProviderHttpBehaviorTest"),
 ]
 
 
