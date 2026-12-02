@@ -1,4 +1,7 @@
 import org.gradle.testing.jacoco.tasks.JacocoReport
+import org.gradle.testing.jacoco.plugins.JacocoPluginExtension
+import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
+import org.gradle.api.tasks.testing.Test
 
 plugins {
     jacoco
@@ -76,7 +79,15 @@ jacoco {
     toolVersion = "0.8.12"
 }
 
-tasks.register<JacocoReport>("testCoverage") {
+// KMP's Android unit-test tasks need explicit agent attachment: this project
+// does not apply the Java plugin that performs Jacoco's default wiring.
+tasks.withType<Test>().configureEach {
+    if (extensions.findByType<JacocoTaskExtension>() == null) {
+        project.extensions.getByType<JacocoPluginExtension>().applyTo(this)
+    }
+}
+
+tasks.register<JacocoReport>("sharedCoverageReport") {
     dependsOn("testDebugUnitTest")
     executionData(fileTree(layout.buildDirectory) { include("jacoco/*.exec") })
     sourceDirectories.setFrom(files("src/commonMain/kotlin", "src/androidMain/kotlin"))
@@ -90,5 +101,16 @@ tasks.register<JacocoReport>("testCoverage") {
     doLast {
         check(executionData.files.any { it.exists() }) { "Test execution data is missing" }
         check(classDirectories.files.isNotEmpty()) { "Compiled shared classes are missing" }
+    }
+}
+
+// JacocoReport skips itself when execution data is absent; expose a lifecycle
+// task that makes a missing report an actionable failure instead of a success.
+tasks.register("testCoverage") {
+    dependsOn("sharedCoverageReport")
+    doLast {
+        check(layout.buildDirectory.file("reports/jacoco/sharedCoverageReport/sharedCoverageReport.xml").get().asFile.exists()) {
+            "Shared coverage report is missing"
+        }
     }
 }
