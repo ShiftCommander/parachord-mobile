@@ -124,3 +124,5 @@ Mettre à jour les cases au fur et à mesure. Supprimer `inventaire-markdown-par
 - Défaut de câblage de la nouvelle mesure JaCoCo corrigé : attachement explicite de l’agent aux tâches Test KMP et contrôle obligatoire de présence du rapport. Une nouvelle exécution CI doit confirmer ce correctif et le script de mutations Gradle.
 
 - Deuxième CI : les 22 tests partagés passent ; le contrôle ajouté révèle encore un rapport JaCoCo absent. L’activation de couverture est corrigée via `android.buildTypes.debug.enableUnitTestCoverage`, le réglage natif AGP, avec lecture de son répertoire d’exécution. Le premier attachement générique était insuffisant face à la configuration du plugin Android.
+
+- Couverture JaCoCo confirmée par la troisième CI. Quatre tests HTTP supplémentaires protègent les échanges Last.fm (requêtes/décodage, signature indépendante du scrobble, HTTP 429/cooldown, erreur API dans HTTP 200). Le moteur réseau Ktor de test est réintroduit pour cette frontière externe ; la nouvelle suite Android compte 26 cas.

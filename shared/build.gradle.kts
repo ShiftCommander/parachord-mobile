@@ -41,6 +41,7 @@ kotlin {
         }
         androidUnitTest.dependencies {
             implementation(kotlin("test-junit"))
+            implementation(libs.ktor.client.mock)
         }
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)
@@ -68,6 +69,9 @@ android {
             enableUnitTestCoverage = true
         }
     }
+    // JVM HTTP tests exercise the shared rate-limit gate, which logs through
+    // the Android platform logger. All network I/O uses Ktor MockEngine.
+    testOptions { unitTests.isReturnDefaultValues = true }
     testCoverage {
         jacocoVersion = "0.8.12"
     }
